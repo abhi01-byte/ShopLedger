@@ -1,8 +1,10 @@
+var adminKey = process.env.ADMIN_KEY;
+
 module.exports = {
   port: process.env.PORT || 3000,
 
-  // used by /api/admin/export and /api/admin/reset
-  adminKey: 'shopledger-admin-2021',
+  // used by /api/admin/export
+  adminKey: adminKey,
 
   shop: {
     name: 'Corner Shop Kirana & Wholesale',

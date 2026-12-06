@@ -6,10 +6,9 @@ This repository is a small Node.js/Express application. `server.js` wires the ap
 
 ## Build, Test, and Development Commands
 
-- `npm start` runs `node server.js` and starts the Express app on the configured port (default `3000`).
-- `npm test` is currently a placeholder that exits with “no test specified”; there is no build script or test framework configured.
+- `npm start` runs `node server.js` and starts the Express app on the configured port (default `3000`). Set `ADMIN_KEY` in the environment before starting the app; configuration fails at startup when it is missing.
+- `node --test` or `npm test` runs the 23 tests across `test/invoice.test.js`, `test/orders-ledger.test.js`, and `test/inventory.test.js` using Node.js built-in `node:test` and `node:assert`.
 
-Do not assume a change is covered by automated tests. For behavioral changes, describe the manual checks performed and avoid using real customer data.
 
 ## Coding Style & Naming Conventions
 
@@ -17,7 +16,8 @@ Match the existing CommonJS JavaScript style: two-space indentation, single-quot
 
 ## Testing Guidelines
 
-There are no test files or established test naming conventions. If adding tests, first propose a lightweight framework and place tests consistently (for example, under `test/` with `*.test.js` names). Cover order totals, GST slabs, coupon limits, inventory checks, Khata debits, and invoice reconciliation, especially where checkout and invoice calculations can diverge.
+Tests use Node.js built-in `node:test` and `node:assert/strict`; place them under `test/` with `*.test.js` names. Run the full 23-test suite with `node --test` or `npm test`. Characterization tests are named `CURRENT BEHAVIOUR:`; retain that prefix when documenting existing behavior. Cover order totals, GST slabs, coupon limits, inventory checks, Khata debits, and invoice reconciliation, especially where checkout and invoice calculations can diverge.
+
 
 ## Commit & Pull Request Guidelines
 

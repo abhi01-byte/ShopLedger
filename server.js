@@ -32,6 +32,9 @@ app.get('/orders/:id/invoice', function (req, res) {
 // app.get('/api/orders/:id/pdf', function (req, res) { ... });  // never finished
 
 if (require.main === module) {
+  if (!config.adminKey) {
+    throw new Error('ADMIN_KEY is required. Set ADMIN_KEY before starting ShopLedger.');
+  }
   app.listen(config.port, function () {
     console.log('ShopLedger listening on http://localhost:' + config.port);
   });
